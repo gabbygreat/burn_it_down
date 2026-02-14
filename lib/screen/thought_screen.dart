@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:demo/component/burn_card.dart';
 import 'package:demo/route/scale_down_route.dart';
 import 'package:flutter/cupertino.dart';
@@ -57,7 +55,6 @@ class _ThoughtScreenState extends State<ThoughtScreen> {
                   ),
                   maxLines: null,
                   expands: true,
-
                   textAlignVertical: TextAlignVertical.top,
                   style: const TextStyle(
                     color: CupertinoColors.black,
@@ -73,23 +70,26 @@ class _ThoughtScreenState extends State<ThoughtScreen> {
                   builder: (context, text, _) {
                     return CupertinoButton.filled(
                       onPressed: text.text.isNotEmpty
-                          ? () async {
+                          ? () {
+                              final burnController = BurnCardController();
                               Navigator.of(context).pushReplacement(
                                 ScaleDownRoute(
                                   child: BurnCard(
                                     text: _textEditingController.text,
+                                    controller: burnController,
                                   ),
+                                  onBurnPressed: burnController.burn,
                                 ),
                               );
                             }
                           : null,
                       color: Colors.black,
                       borderRadius: BorderRadius.circular(100),
-                      padding: EdgeInsets.symmetric(
+                      padding: const EdgeInsets.symmetric(
                         horizontal: 30,
                         vertical: 10,
                       ),
-                      child: Text('Release'),
+                      child: const Text('Release'),
                     );
                   },
                 ),

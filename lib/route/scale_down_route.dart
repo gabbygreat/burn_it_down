@@ -1,11 +1,13 @@
 import 'dart:ui';
+
 import 'package:demo/component/burn_button.dart';
 import 'package:flutter/material.dart';
 
 class ScaleDownRoute extends PageRouteBuilder {
   final Widget child;
+  final Future<void> Function()? onBurnPressed;
 
-  ScaleDownRoute({required this.child})
+  ScaleDownRoute({required this.child, this.onBurnPressed})
     : super(
         transitionDuration: const Duration(milliseconds: 900),
         reverseTransitionDuration: const Duration(milliseconds: 900),
@@ -20,7 +22,7 @@ class ScaleDownRoute extends PageRouteBuilder {
           return AnimatedBuilder(
             animation: curved,
             builder: (context, _) {
-              final scale = lerpDouble(1.0, 0.6, curved.value) ?? 1.0;
+              final scale = lerpDouble(1.0, 0.65, curved.value) ?? 1.0;
               final borderRadius = lerpDouble(0.0, 32.0, curved.value) ?? 0.0;
 
               return Scaffold(
@@ -47,7 +49,14 @@ class ScaleDownRoute extends PageRouteBuilder {
                             ],
                           ),
                         ),
-                        BurnButton(),
+                        BurnButton(
+                          onPressed: () async {
+                            await onBurnPressed?.call();
+                            if (context.mounted) {
+                              Navigator.of(context).pop();
+                            }
+                          },
+                        ),
                       ],
                     ),
                   ),
